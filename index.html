@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Worktree Control Center: 다 쓴 git 워크트리를 한 화면에서 정리</title>
+  <meta name="description" content="내 맥의 git 워크트리와 Claude Code 워크트리를 저장소별로 모아 보고, 다 쓴 것만 골라 안전하게 지워요. 커밋 안 된 작업과 브랜치는 건드리지 않아요." />
+  <link rel="canonical" href="https://central-control-center.github.io/worktree-service-release/" />
+  <meta name="theme-color" content="#2F7D57" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Worktree Control Center" />
+  <meta property="og:title" content="다 쓴 워크트리, 한 화면에서 정리" />
+  <meta property="og:description" content="git worktree와 Claude Code worktree를 저장소별로 모아 보고, 다 쓴 것만 안전하게 정리하는 맥 앱이에요. 브랜치는 그대로 둬요." />
+  <meta property="og:url" content="https://central-control-center.github.io/worktree-service-release/" />
+  <meta property="og:image" content="https://central-control-center.github.io/worktree-service-release/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="다 쓴 워크트리, 한 화면에서 정리" />
+  <meta name="twitter:description" content="git worktree와 Claude Code worktree를 한 화면에서 보고 안전하게 정리하는 맥 앱." />
+  <meta name="twitter:image" content="https://central-control-center.github.io/worktree-service-release/assets/og.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Worktree Control Center",
+    "operatingSystem": "macOS (Apple Silicon)",
+    "applicationCategory": "DeveloperApplication",
+    "softwareVersion": "0.1.0",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "git 워크트리를 한 화면에서 보고 다 쓴 것만 안전하게 정리하는 맥 앱",
+    "downloadUrl": "https://github.com/Central-Control-Center/worktree-service-release/releases/latest",
+    "image": "https://central-control-center.github.io/worktree-service-release/assets/og.png"
+  }
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="glyph" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M36 32V72M36 52L64 40V32" />
+        <circle cx="36" cy="24" r="8" />
+        <circle cx="64" cy="24" r="8" />
+        <circle cx="36" cy="80" r="8" fill="currentColor" />
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./" aria-label="Worktree Control Center 홈">
+        <span class="mark" aria-hidden="true"><svg><use href="#glyph" /></svg></span>
+        <span class="wordmark"><b>Worktree</b> Control Center</span>
+      </a>
+      <nav class="links" aria-label="주요 메뉴">
+        <a href="#features">기능</a>
+        <a href="#how">사용법</a>
+        <a href="https://github.com/Central-Control-Center/worktree-service-release/releases">릴리스</a>
+      </nav>
+      <a class="btn primary download" href="https://github.com/Central-Control-Center/worktree-service-release/releases/latest" data-download>
+        <span class="only-desktop">맥용 다운로드</span><span class="only-mobile">다운로드</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">git worktree · Claude Code worktree</p>
+        <h1>다 쓴 워크트리,<br />한 화면에서 정리해요</h1>
+        <p class="lead">여기저기 흩어진 워크트리를 저장소별로 모아 보고, 다 쓴 것만 골라 안전하게 지워요. 커밋 안 된 작업과 브랜치는 건드리지 않아요.</p>
+        <div class="cta">
+          <a class="btn primary lg download" href="https://github.com/Central-Control-Center/worktree-service-release/releases/latest" data-download>맥용 다운로드 (Apple Silicon)</a>
+          <a class="btn secondary lg" href="#how">설치 방법 보기</a>
+        </div>
+        <p class="meta" data-meta>macOS · Apple Silicon · 무료</p>
+        <p class="os-note" data-os-note hidden>지금 쓰는 기기는 Mac이 아니에요. 이 앱은 Apple Silicon Mac에서만 실행돼요.</p>
+        <picture class="shot">
+          <source srcset="assets/app.webp" type="image/webp" />
+          <img src="assets/app.png" width="1244" height="864" alt="Worktree Control Center 화면. 저장소별로 워크트리가 나열되고, 정리 가능·변경 있음·사용 중 상태 배지와 정리 이유 태그가 보여요." />
+        </picture>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="wrap">
+        <h2>정리할 때 걱정되는 건 다 막아 뒀어요</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true"><svg><use href="#glyph" /></svg></span>
+            <h3>한 화면에 전부</h3>
+            <p>~/development 아래 모든 저장소의 워크트리를 저장소별로 모아서 보여줘요. Claude Code가 만든 .claude/worktrees도 함께요.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true"><svg><use href="#glyph" /></svg></span>
+            <h3>이유까지 보여주는 판정</h3>
+            <p>main에 머지됨, PR 머지·닫힘, 원격 브랜치 삭제, 30일 미사용 중 무엇 때문에 정리 대상인지 태그로 보여줘요.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true"><svg><use href="#glyph" /></svg></span>
+            <h3>안전하게 정리</h3>
+            <p>커밋 안 된 변경이 있으면 지우지 않고 목록만 보여줘요. 브랜치는 절대 지우지 않아요.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <div class="wrap how-inner">
+        <div class="steps">
+          <h2>이렇게 써요</h2>
+          <ol>
+            <li>
+              <span class="num" aria-hidden="true">1</span>
+              <div><h3>wt-clean CLI 설치</h3><p>앱은 wt-clean으로 워크트리를 판정해요. Node 18 이상이 필요해요.</p></div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">2</span>
+              <div><h3>앱을 열고 미리보기로 확인</h3><p>무엇이 왜 정리 대상인지 이유와 함께 먼저 보여줘요. 처음 열 때는 Finder에서 앱을 우클릭한 뒤 "열기"를 눌러 주세요.</p></div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">3</span>
+              <div><h3>한 번 더 눌러 정리</h3><p>정리 버튼은 두 번 눌러야 실행돼요. 실행 직전에 변경 여부를 다시 확인해요.</p></div>
+            </li>
+          </ol>
+        </div>
+        <div class="code" role="region" aria-label="터미널 예시">
+          <button class="copy" type="button" data-copy="npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.0/wt-clean-0.1.0.tgz">복사</button>
+<pre><code><span class="c"># 1. CLI 설치</span>
+$ npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.0/wt-clean-0.1.0.tgz
+
+<span class="c"># 터미널에서도 같은 판정</span>
+$ wt-clean
+■ 삭제 예정 (12)
+  ~/development/fms/fms-v1211  [merged, pr-merged]
+$ wt-clean --apply</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap band-inner">
+        <h2>지금 쌓인 워크트리부터 정리해 보세요</h2>
+        <a class="btn primary lg download" href="https://github.com/Central-Control-Center/worktree-service-release/releases/latest" data-download>맥용 다운로드</a>
+        <p class="meta">macOS · Apple Silicon · Node 18 이상 · 무료</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./">
+        <span class="mark" aria-hidden="true"><svg><use href="#glyph" /></svg></span>
+        <span class="wordmark"><b>Worktree</b> Control Center</span>
+      </a>
+      <p>브랜치는 절대 지우지 않아요 · <a href="https://github.com/Central-Control-Center/worktree-service-release/releases">릴리스 노트</a> · <a href="https://github.com/Central-Control-Center/worktree-service-release/issues">문제 신고</a></p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
