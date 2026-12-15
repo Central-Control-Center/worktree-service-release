@@ -36,7 +36,7 @@
     "name": "Worktree Control Center",
     "operatingSystem": "macOS (Apple Silicon)",
     "applicationCategory": "DeveloperApplication",
-    "softwareVersion": "0.1.0",
+    "softwareVersion": "0.1.4",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
     "description": "git 워크트리를 한 화면에서 보고 다 쓴 것만 안전하게 정리하는 맥 앱",
     "downloadUrl": "https://github.com/Central-Control-Center/worktree-service-release/releases/latest",
@@ -65,6 +65,7 @@
       <nav class="links" aria-label="주요 메뉴">
         <a href="#features">기능</a>
         <a href="#how">사용법</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/Central-Control-Center/worktree-service-release/releases">릴리스</a>
       </nav>
       <a class="btn primary download" href="https://github.com/Central-Control-Center/worktree-service-release/releases/latest" data-download>
@@ -115,6 +116,33 @@
       </div>
     </section>
 
+    <section id="detail" class="detail-features">
+      <div class="wrap">
+        <h2>지우기 전에, 무엇이 남는지 다 보여줘요</h2>
+        <div class="block">
+          <div class="text">
+            <h3>여러 개 골라 한 번에</h3>
+            <p>정리할 줄에 체크하고 한 번에 지워요. 지우기 전에 되돌릴 수 없다고 한 번 더 물어보고, 정리하는 동안에도 다른 줄은 계속 쓸 수 있어요.</p>
+          </div>
+          <picture class="fshot"><source srcset="assets/feature-select.webp" type="image/webp" /><img src="assets/feature-select.png" width="752" height="488" loading="lazy" alt="여러 워크트리에 체크하고 '선택한 2개 정리' 버튼이 보이는 화면" /></picture>
+        </div>
+        <div class="block rev">
+          <div class="text">
+            <h3>diff · 커밋 · PR을 앱 안에서</h3>
+            <p>줄을 누르면 오른쪽에 자세히 보기가 열려요. 커밋 안 된 변경을 GitHub처럼 나란히 보고, 커밋 메시지와 코드, PR 본문·리뷰·코멘트까지 확인해요.</p>
+          </div>
+          <picture class="fshot"><source srcset="assets/feature-detail.webp" type="image/webp" /><img src="assets/feature-detail.png" width="752" height="488" loading="lazy" alt="오른쪽 자세히 보기 패널에 파일 변경이 나란히 비교되어 보이는 화면" /></picture>
+        </div>
+        <div class="block">
+          <div class="text">
+            <h3>커밋이 어디 있는지 그래프로</h3>
+            <p>main에 없는 커밋이 어느 브랜치(로컬·원격)와 PR에 남아 있는지 알려줘요. 관련 브랜치를 색으로 나눈 커밋 그래프로 한눈에 봐요.</p>
+          </div>
+          <picture class="fshot"><source srcset="assets/feature-graph.webp" type="image/webp" /><img src="assets/feature-graph.png" width="752" height="488" loading="lazy" alt="main, 이 브랜치, 관련 브랜치가 색으로 나뉜 커밋 그래프와 '있는 곳' 안내가 보이는 화면" /></picture>
+        </div>
+      </div>
+    </section>
+
     <section id="how" class="how">
       <div class="wrap how-inner">
         <div class="steps">
@@ -135,15 +163,55 @@
           </ol>
         </div>
         <div class="code" role="region" aria-label="터미널 예시">
-          <button class="copy" type="button" data-copy="npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.0/wt-clean-0.1.0.tgz">복사</button>
+          <button class="copy" type="button" data-copy="npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.4/wt-clean-0.1.2.tgz">복사</button>
 <pre><code><span class="c"># 1. CLI 설치</span>
-$ npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.0/wt-clean-0.1.0.tgz
+<span data-cli>$ npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.4/wt-clean-0.1.2.tgz</span>
 
 <span class="c"># 터미널에서도 같은 판정</span>
 $ wt-clean
 ■ 삭제 예정 (12)
   ~/code/acme-web-login  [merged, pr-merged]
 $ wt-clean --apply</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="wrap">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>앱이 브랜치도 지우나요?</summary>
+            <div class="answer"><p>아니요. 브랜치는 절대 지우지 않아요. 워크트리 폴더만 정리하니까 코드는 로컬·원격 브랜치에 그대로 남아요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>커밋 안 된 변경이 있으면 어떻게 되나요?</summary>
+            <div class="answer"><p>지우지 않고 목록에만 보여줘요. 변경 탭에서 어떤 파일이 바뀌었는지 확인할 수 있어요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>어떤 워크트리를 다 쓴 것으로 보나요?</summary>
+            <div class="answer"><p>main에 포함됨, PR 머지·닫힘, 원격 브랜치 삭제, 30일 넘게 커밋 없음 중 하나라도 맞으면 정리 대상이에요. 최근 24시간 안에 손댄 워크트리는 빼요.</p></div>
+          </details>
+          <details class="faq-item" id="privacy">
+            <summary>앱이 외부로 데이터를 보내나요?</summary>
+            <div class="answer"><p>아니요. 모든 확인은 내 Mac에서 git으로 해요. PR 상태는 내 gh 로그인으로 GitHub에서 직접 가져와요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>처음 열 때 개발자 확인 경고가 떠요</summary>
+            <div class="answer"><p>아직 Apple 공증 전이라 그래요. Finder에서 앱을 Control-클릭한 뒤 열기를 누르면 실행돼요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>무료인가요?</summary>
+            <div class="answer"><p>네. MIT 라이선스로 무료예요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>어떤 환경에서 쓸 수 있나요?</summary>
+            <div class="answer"><p>macOS 13 이상, Apple Silicon Mac에서 써요. CLI는 Node 18 이상이 필요해요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>업데이트와 문제 신고는 어떻게 하나요?</summary>
+            <div class="answer"><p>앱 메뉴의 업데이트 확인…으로 새 버전을 알려줘요. 문제는 <a href="https://github.com/Central-Control-Center/worktree-service-release/issues">GitHub 이슈</a>로 알려 주세요.</p></div>
+          </details>
         </div>
       </div>
     </section>
@@ -159,11 +227,25 @@ $ wt-clean --apply</code></pre>
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="./">
-        <span class="mark" aria-hidden="true"><svg><use href="#glyph" /></svg></span>
-        <span class="wordmark"><b>Worktree</b> Control Center</span>
-      </a>
-      <p>브랜치는 절대 지우지 않아요 · <a href="https://github.com/Central-Control-Center/worktree-service-release/releases">릴리스 노트</a> · <a href="https://github.com/Central-Control-Center/worktree-service-release/issues">문제 신고</a></p>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <span class="mark" aria-hidden="true"><svg><use href="#glyph" /></svg></span>
+            <span class="wordmark"><b>Worktree</b> Control Center</span>
+          </a>
+          <p>다 쓴 git 워크트리를 한 화면에서 확인하고 정리하는 macOS 앱이에요.</p>
+          <p class="ver" data-footer-ver>macOS 13 이상 · Apple Silicon</p>
+        </div>
+        <nav class="footer-cols" aria-label="푸터 메뉴">
+          <div><h3>제품</h3><a href="https://github.com/Central-Control-Center/worktree-service-release/releases/latest" data-download>Mac용 다운로드</a><a href="#how">CLI 설치 방법</a><a href="https://github.com/Central-Control-Center/worktree-service-release/releases">릴리스 노트</a></div>
+          <div><h3>도움말</h3><a href="#faq">자주 묻는 질문</a><a href="https://github.com/Central-Control-Center/worktree-service-release/issues">문제 신고·피드백</a><a href="https://github.com/Central-Control-Center/worktree-service-release">GitHub 저장소</a></div>
+          <div><h3>정보</h3><a href="https://github.com/Central-Control-Center/worktree-service-release/blob/main/LICENSE">MIT 라이선스</a><a href="#privacy">개인정보 안내</a></div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Worktree Control Center</p>
+        <a class="repo" href="https://github.com/Central-Control-Center/worktree-service-release">github.com/Central-Control-Center/worktree-service-release</a>
+      </div>
     </div>
   </footer>
 
