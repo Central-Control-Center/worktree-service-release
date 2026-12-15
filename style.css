@@ -127,6 +127,7 @@ h2 { font-size: 36px; line-height: 46px; letter-spacing: -0.02em; font-weight: 7
 .faq-item[open] summary::after { content: "−"; }
 .faq-item .answer { overflow: hidden; }
 .faq-item .answer p { padding: 0 0 20px; font-size: 15px; line-height: 25px; color: var(--text-muted); }
+.faq-item .answer p:not(:last-child) { padding-bottom: 0; }
 .faq-item .answer a { color: var(--accent); }
 
 /* Footer (v0.1.4 Landing Footer · Full) */
