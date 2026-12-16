@@ -43,16 +43,39 @@ function osNote() {
   if (!isMac) document.querySelectorAll("[data-os-note]").forEach((el) => (el.hidden = false));
 }
 
+// 클립보드 API가 막힌 곳(앱 안의 웹뷰, 권한 거부 등)에서도 복사되게 예전 방식으로 한 번 더 시도해요.
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
+  document.body.append(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { ok = false; }
+  ta.remove();
+  return ok;
+}
+
 function copyButtons() {
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy);
-        btn.textContent = "복사됨";
-        setTimeout(() => (btn.textContent = "복사"), 1500);
-      } catch {
-        btn.textContent = "복사 실패";
+      const text = btn.dataset.copy;
+      let ok = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); ok = true; } catch { ok = false; }
       }
+      if (!ok) ok = legacyCopy(text);
+      if (ok) {
+        btn.textContent = "복사됨";
+      } else {
+        // 그래도 안 되면 명령어를 선택해 둬서 ⌘C로 바로 복사할 수 있게 해요.
+        const target = btn.parentElement.querySelector("[data-cli]");
+        if (target) { const r = document.createRange(); r.selectNodeContents(target); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+        btn.textContent = "⌘C로 복사하세요";
+      }
+      setTimeout(() => (btn.textContent = "복사"), 2000);
     });
   });
 }
