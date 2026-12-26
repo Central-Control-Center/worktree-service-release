@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Worktree Control Center: 다 쓴 git 워크트리를 한 화면에서 정리</title>
   <meta name="description" content="내 맥의 git 워크트리와 Claude Code 워크트리를 저장소별로 모아 보고, 다 쓴 것만 골라 안전하게 지워요. 커밋 안 된 작업과 브랜치는 건드리지 않아요." />
-  <link rel="canonical" href="https://central-control-center.github.io/worktree-service-release/" />
+  <link rel="canonical" href="https://worktree-control-center.project-hh.com/" />
   <meta name="theme-color" content="#2F7D57" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -14,19 +14,20 @@
   <meta property="og:site_name" content="Worktree Control Center" />
   <meta property="og:title" content="다 쓴 워크트리, 한 화면에서 정리" />
   <meta property="og:description" content="git worktree와 Claude Code worktree를 저장소별로 모아 보고, 다 쓴 것만 안전하게 정리하는 맥 앱이에요. 브랜치는 그대로 둬요." />
-  <meta property="og:url" content="https://central-control-center.github.io/worktree-service-release/" />
-  <meta property="og:image" content="https://central-control-center.github.io/worktree-service-release/assets/og.png" />
+  <meta property="og:url" content="https://worktree-control-center.project-hh.com/" />
+  <meta property="og:image" content="https://worktree-control-center.project-hh.com/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="ko_KR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="다 쓴 워크트리, 한 화면에서 정리" />
   <meta name="twitter:description" content="git worktree와 Claude Code worktree를 한 화면에서 보고 안전하게 정리하는 맥 앱." />
-  <meta name="twitter:image" content="https://central-control-center.github.io/worktree-service-release/assets/og.png" />
+  <meta name="twitter:image" content="https://worktree-control-center.project-hh.com/assets/og.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" /></noscript>
   <link rel="stylesheet" href="style.css?v=0.1.12" />
 
   <script type="application/ld+json">
@@ -34,13 +35,16 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Worktree Control Center",
+    "url": "https://worktree-control-center.project-hh.com/",
     "operatingSystem": "macOS (Apple Silicon)",
     "applicationCategory": "DeveloperApplication",
     "softwareVersion": "0.1.12",
+    "softwareRequirements": "macOS 13 이상, Apple Silicon, Node.js 18 이상",
+    "license": "https://github.com/Central-Control-Center/worktree-service-release/blob/main/LICENSE",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
     "description": "git 워크트리를 한 화면에서 보고 다 쓴 것만 안전하게 정리하는 맥 앱",
     "downloadUrl": "https://github.com/Central-Control-Center/worktree-service-release/releases/latest",
-    "image": "https://central-control-center.github.io/worktree-service-release/assets/og.png"
+    "image": "https://worktree-control-center.project-hh.com/assets/og.png"
   }
   </script>
 </head>
@@ -88,7 +92,7 @@
         <p class="os-note" data-os-note hidden>지금 쓰는 기기는 Mac이 아니에요. 이 앱은 Apple Silicon Mac에서만 실행돼요.</p>
         <picture class="shot">
           <source srcset="assets/app.webp" type="image/webp" />
-          <img src="assets/app.png" width="1170" height="813" alt="Worktree Control Center 화면. 저장소별로 워크트리가 나열되고, 정리 가능·변경 있음·사용 중 상태 배지와 정리 이유 태그가 보여요." />
+          <img src="assets/app.png" fetchpriority="high" width="1170" height="813" alt="Worktree Control Center 화면. 저장소별로 워크트리가 나열되고, 정리 가능·변경 있음·사용 중 상태 배지와 정리 이유 태그가 보여요." />
         </picture>
       </div>
     </section>

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://central-control-center.github.io/worktree-service-release/sitemap.xml
+Sitemap: https://worktree-control-center.project-hh.com/sitemap.xml
