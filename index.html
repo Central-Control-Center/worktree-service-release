@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Worktree Control Center: 다 쓴 git 워크트리를 한 화면에서 정리</title>
-  <meta name="description" content="내 맥의 git 워크트리와 Claude Code 워크트리를 저장소별로 모아 보고, 다 쓴 것만 골라 안전하게 지워요. 커밋 안 된 작업과 브랜치는 건드리지 않아요." />
+  <meta name="description" content="내 맥의 git 워크트리와 Claude Code 워크트리를 저장소별로 모아 보고, 다 쓴 것만 골라 안전하게 지워요. 커밋 안 된 작업은 직접 강제 정리할 때만, 먼저 보관하고 지워요. 브랜치는 건드리지 않아요." />
   <link rel="canonical" href="https://worktree-control-center.project-hh.com/" />
   <meta name="theme-color" content="#2F7D57" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" /></noscript>
-  <link rel="stylesheet" href="style.css?v=0.1.15" />
+  <link rel="stylesheet" href="style.css?v=0.1.16" />
 
   <script type="application/ld+json">
   {
@@ -38,7 +38,7 @@
     "url": "https://worktree-control-center.project-hh.com/",
     "operatingSystem": "macOS (Apple Silicon)",
     "applicationCategory": "DeveloperApplication",
-    "softwareVersion": "0.1.15",
+    "softwareVersion": "0.1.16",
     "softwareRequirements": "macOS 13 이상, Apple Silicon, Node.js 18 이상",
     "license": "https://github.com/Central-Control-Center/worktree-service-release/blob/main/LICENSE",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
@@ -83,7 +83,7 @@
       <div class="wrap hero-inner">
         <p class="eyebrow">git worktree · Claude Code worktree</p>
         <h1>다 쓴 워크트리,<br />한 화면에서 정리해요</h1>
-        <p class="lead">여기저기 흩어진 워크트리를 저장소별로 모아 보고, 다 쓴 것만 골라 안전하게 지워요. 커밋 안 된 작업과 브랜치는 건드리지 않아요.</p>
+        <p class="lead">여기저기 흩어진 워크트리를 저장소별로 모아 보고, 다 쓴 것만 골라 안전하게 지워요. 커밋 안 된 작업은 직접 강제 정리할 때만, 먼저 보관하고 지워요. 브랜치는 건드리지 않아요.</p>
         <div class="cta">
           <a class="btn primary lg download" href="https://github.com/Central-Control-Center/worktree-service-release/releases/latest" data-download>맥용 다운로드 (Apple Silicon)</a>
           <a class="btn secondary lg" href="#how">설치 방법 보기</a>
@@ -114,7 +114,7 @@
           <article class="card">
             <span class="card-icon" aria-hidden="true"><svg><use href="#glyph" /></svg></span>
             <h3>안전하게 정리</h3>
-            <p>커밋 안 된 변경이 있으면 지우지 않고 목록만 보여줘요. 브랜치는 절대 지우지 않아요.</p>
+            <p>커밋 안 된 변경이 있으면 막아 둬요. 직접 강제 정리할 때만 먼저 보관하고 지워요. 브랜치는 절대 지우지 않아요.</p>
           </article>
         </div>
       </div>
@@ -133,9 +133,9 @@
         <div class="block rev">
           <div class="text">
             <h3>diff · 커밋 · PR을 앱 안에서</h3>
-            <p>줄을 누르면 오른쪽에 자세히 보기가 열려요. 커밋 안 된 변경을 GitHub처럼 나란히 보고, 줄 안에서 바뀐 글자까지 강조해서 보여줘요. 커밋 메시지와 코드, PR 본문·리뷰·코멘트도 확인해요.</p>
+            <p>줄을 누르면 오른쪽에 자세히 보기가 열려요. 커밋 안 된 변경을 GitHub처럼 나란히 보고, 줄 안에서 바뀐 글자까지 강조해서 보여줘요. 커밋 메시지와 코드, PR 본문·리뷰·코멘트도 확인해요. 정리가 막힌 워크트리는 여기서 강제로 정리할 수 있어요.</p>
           </div>
-          <picture class="fshot"><source srcset="assets/feature-detail.webp" type="image/webp" /><img src="assets/feature-detail.png" width="752" height="488" loading="lazy" alt="오른쪽 자세히 보기 패널에 파일마다 카드로 나뉜 변경이 나란히 비교되고, 줄 안에서 바뀐 글자가 진하게 강조된 화면" /></picture>
+          <picture class="fshot"><source srcset="assets/feature-detail.webp" type="image/webp" /><img src="assets/feature-detail.png" width="752" height="488" loading="lazy" alt="오른쪽 자세히 보기 패널에 파일마다 카드로 나뉜 변경이 나란히 비교되고, 줄 안에서 바뀐 글자가 진하게 강조되고, 패널 아래에 강제 정리 버튼이 있는 화면" /></picture>
         </div>
         <div class="block">
           <div class="text">
@@ -167,9 +167,9 @@
           </ol>
         </div>
         <div class="code" role="region" aria-label="터미널 예시">
-          <button class="copy" type="button" data-copy="npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.15/wt-clean-0.1.4.tgz">복사</button>
+          <button class="copy" type="button" data-copy="npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.16/wt-clean-0.1.5.tgz">복사</button>
 <pre><code><span class="c"># 1. CLI 설치</span>
-<span data-cli>$ npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.15/wt-clean-0.1.4.tgz</span>
+<span data-cli>$ npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.16/wt-clean-0.1.5.tgz</span>
 
 <span class="c"># 터미널에서도 같은 판정</span>
 $ wt-clean
@@ -190,7 +190,7 @@ $ wt-clean --apply</code></pre>
           </details>
           <details class="faq-item">
             <summary>커밋 안 된 변경이 있으면 어떻게 되나요?</summary>
-            <div class="answer"><p>지우지 않고 목록에만 보여줘요. 변경 탭에서 어떤 파일이 바뀌었는지 확인할 수 있어요.</p><p>node_modules나 dist처럼 다시 만들 수 있는 폴더는 링크로 되어 있어도 변경으로 치지 않아요.</p></div>
+            <div class="answer"><p>바로 지우지 않고 막아 둬요. 꼭 지워야 하면 자세히 보기에서 하나씩 강제 정리할 수 있어요. 변경을 git stash에 먼저 보관하고, 되살리는 명령도 알려줘요.</p><p>.env처럼 git이 무시하는 파일은 보관되지 않아서, 지우기 전에 확인 창에서 알려줘요.</p><p>node_modules나 dist처럼 다시 만들 수 있는 폴더는 링크로 되어 있어도 변경으로 치지 않아요.</p></div>
           </details>
           <details class="faq-item">
             <summary>어떤 워크트리를 다 쓴 것으로 보나요?</summary>
@@ -253,6 +253,6 @@ $ wt-clean --apply</code></pre>
     </div>
   </footer>
 
-  <script src="main.js?v=0.1.15" defer></script>
+  <script src="main.js?v=0.1.16" defer></script>
 </body>
 </html>
