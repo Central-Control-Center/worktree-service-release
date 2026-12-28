@@ -9,7 +9,7 @@
 
 ## 설치
 
-1. wt-clean CLI (Node 18 이상): `npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.15/wt-clean-0.1.4.tgz`
+1. wt-clean CLI (Node 18 이상): `npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.16/wt-clean-0.1.5.tgz`
 2. 릴리스에서 `.dmg`를 받아 앱을 응용 프로그램 폴더로 옮겨요. v0.1.11부터 Apple 공증을 받아 바로 열려요.
 
 ## 랜딩 수정
