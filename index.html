@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" /></noscript>
-  <link rel="stylesheet" href="style.css?v=0.1.14" />
+  <link rel="stylesheet" href="style.css?v=0.1.15" />
 
   <script type="application/ld+json">
   {
@@ -38,7 +38,7 @@
     "url": "https://worktree-control-center.project-hh.com/",
     "operatingSystem": "macOS (Apple Silicon)",
     "applicationCategory": "DeveloperApplication",
-    "softwareVersion": "0.1.14",
+    "softwareVersion": "0.1.15",
     "softwareRequirements": "macOS 13 이상, Apple Silicon, Node.js 18 이상",
     "license": "https://github.com/Central-Control-Center/worktree-service-release/blob/main/LICENSE",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
@@ -109,7 +109,7 @@
           <article class="card">
             <span class="card-icon" aria-hidden="true"><svg><use href="#glyph" /></svg></span>
             <h3>이유까지 보여주는 판정</h3>
-            <p>main에 머지됨, PR 머지·닫힘, 원격 브랜치 삭제, 30일 미사용 중 무엇 때문에 정리 대상인지 태그로 보여줘요.</p>
+            <p>main에 머지됨, PR 머지·닫힘, 원격 브랜치 삭제, 30일 미사용 중 무엇 때문에 정리 대상인지 태그로 보여줘요. 정리할 수 없는 줄은 이유와 푸는 방법을 알려줘요.</p>
           </article>
           <article class="card">
             <span class="card-icon" aria-hidden="true"><svg><use href="#glyph" /></svg></span>
@@ -167,9 +167,9 @@
           </ol>
         </div>
         <div class="code" role="region" aria-label="터미널 예시">
-          <button class="copy" type="button" data-copy="npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.14/wt-clean-0.1.3.tgz">복사</button>
+          <button class="copy" type="button" data-copy="npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.15/wt-clean-0.1.4.tgz">복사</button>
 <pre><code><span class="c"># 1. CLI 설치</span>
-<span data-cli>$ npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.14/wt-clean-0.1.3.tgz</span>
+<span data-cli>$ npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.15/wt-clean-0.1.4.tgz</span>
 
 <span class="c"># 터미널에서도 같은 판정</span>
 $ wt-clean
@@ -194,7 +194,7 @@ $ wt-clean --apply</code></pre>
           </details>
           <details class="faq-item">
             <summary>어떤 워크트리를 다 쓴 것으로 보나요?</summary>
-            <div class="answer"><p>main에 포함됨, PR 머지·닫힘, 원격 브랜치 삭제, 30일 넘게 커밋 없음 중 하나라도 맞으면 정리 대상이에요. 최근 24시간 안에 손댄 워크트리는 빼요.</p></div>
+            <div class="answer"><p>main에 포함됨, PR 머지·닫힘, 원격 브랜치 삭제, 30일 넘게 커밋 없음 중 하나라도 맞으면 정리 대상이에요. 최근 24시간 안에 손댄 워크트리는 「최근 작업」으로 따로 보여주고, 직접 고를 때만 정리해요.</p></div>
           </details>
           <details class="faq-item" id="privacy">
             <summary>앱이 외부로 데이터를 보내나요?</summary>
@@ -253,6 +253,6 @@ $ wt-clean --apply</code></pre>
     </div>
   </footer>
 
-  <script src="main.js?v=0.1.14" defer></script>
+  <script src="main.js?v=0.1.15" defer></script>
 </body>
 </html>
