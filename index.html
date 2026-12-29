@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" /></noscript>
-  <link rel="stylesheet" href="style.css?v=0.1.16" />
+  <link rel="stylesheet" href="style.css?v=0.1.16-1" />
 
   <script type="application/ld+json">
   {
@@ -83,7 +83,7 @@
       <div class="wrap hero-inner">
         <p class="eyebrow">git worktree · Claude Code worktree</p>
         <h1>다 쓴 워크트리,<br />한 화면에서 정리해요</h1>
-        <p class="lead">여기저기 흩어진 워크트리를 저장소별로 모아 보고, 다 쓴 것만 골라 안전하게 지워요. 커밋 안 된 작업은 직접 강제 정리할 때만, 먼저 보관하고 지워요. 브랜치는 건드리지 않아요.</p>
+        <p class="lead">Worktree Control Center는 다 쓴 git 워크트리를 찾아 안전하게 정리하는 무료 맥 앱이에요.<br /> 커밋 안 된 작업은 직접 강제 정리할 때만, 먼저 보관하고 지워요. 브랜치는 건드리지 않아요.</p>
         <div class="cta">
           <a class="btn primary lg download" href="https://github.com/Central-Control-Center/worktree-service-release/releases/latest" data-download>맥용 다운로드 (Apple Silicon)</a>
           <a class="btn secondary lg" href="#how">설치 방법 보기</a>
@@ -91,8 +91,8 @@
         <p class="meta" data-meta>macOS · Apple Silicon · 무료</p>
         <p class="os-note" data-os-note hidden>지금 쓰는 기기는 Mac이 아니에요. 이 앱은 Apple Silicon Mac에서만 실행돼요.</p>
         <picture class="shot">
-          <source srcset="assets/app.webp" type="image/webp" />
-          <img src="assets/app.png" fetchpriority="high" width="1170" height="813" alt="Worktree Control Center 화면. 저장소별로 워크트리가 나열되고, 정리 가능·변경 있음·사용 중 상태 배지와 정리 이유 태그가 보여요." />
+          <source srcset="assets/app.webp 1110w, assets/app@2x.webp 2217w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1350px) calc(100vw - 80px), 1110px" type="image/webp" />
+          <img src="assets/app.png" fetchpriority="high" width="1110" height="752" alt="Worktree Control Center 화면. 저장소별로 워크트리가 나열되고, 줄마다 체크박스, 정리 가능·최근 작업·변경 있음·사용 중 상태 배지, 정리 이유 태그와 폴더 용량이 보여요." />
         </picture>
       </div>
     </section>
@@ -154,21 +154,25 @@
           <ol>
             <li>
               <span class="num" aria-hidden="true">1</span>
-              <div><h3>wt-clean CLI 설치</h3><p>앱은 wt-clean으로 워크트리를 판정해요. Node 18 이상이 필요해요.</p></div>
+              <div><h3>wt-clean CLI 설치</h3><p>앱은 wt-clean으로 워크트리를 판정해요.<br /> 터미널에 설치 명령을 붙여 넣어요. Node&nbsp;18&nbsp;이상이 필요해요.</p></div>
             </li>
             <li>
               <span class="num" aria-hidden="true">2</span>
-              <div><h3>앱을 열고 미리보기로 확인</h3><p>무엇이 왜 정리 대상인지 이유와 함께 먼저 보여줘요.</p></div>
+              <div><h3>앱 내려받아 설치</h3><p>.dmg를 열고 앱을 응용 프로그램 폴더로 옮겨요.<br class="only-desktop" /> Apple 공증을 받아서 바로 열려요.</p></div>
             </li>
             <li>
               <span class="num" aria-hidden="true">3</span>
-              <div><h3>한 번 더 눌러 정리</h3><p>정리 버튼은 두 번 눌러야 실행돼요. 실행 직전에 변경 여부를 다시 확인해요.</p></div>
+              <div><h3>정리할 이유 확인</h3><p>코드가 있는 폴더를 적으면 무엇이 왜 정리 대상인지 보여줘요.<br class="only-desktop" /> PR 상태까지 보려면 GitHub CLI(gh) 로그인이 필요해요.</p></div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">4</span>
+              <div><h3>골라서 정리</h3><p>정리를 누르면 확인 창이 한 번 더 물어봐요.<br /> 지우기 직전에 변경이 있는지도 다시 확인해요.</p></div>
             </li>
           </ol>
         </div>
         <div class="code" role="region" aria-label="터미널 예시">
           <button class="copy" type="button" data-copy="npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.16/wt-clean-0.1.5.tgz">복사</button>
-<pre><code><span class="c"># 1. CLI 설치</span>
+<pre><code><span class="c"># CLI 설치</span>
 <span data-cli>$ npm i -g https://github.com/Central-Control-Center/worktree-service-release/releases/download/v0.1.16/wt-clean-0.1.5.tgz</span>
 
 <span class="c"># 터미널에서도 같은 판정</span>
@@ -253,6 +257,6 @@ $ wt-clean --apply</code></pre>
     </div>
   </footer>
 
-  <script src="main.js?v=0.1.16" defer></script>
+  <script src="main.js?v=0.1.16-1" defer></script>
 </body>
 </html>
